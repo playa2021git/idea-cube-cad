@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>IDEA³ CAD | アイデアをカタチに</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <strong
+      ><svg width="36" height="40" viewBox="0 0 36 40">
+        <path fill="#4ce2d1" d="M18 1L35 10 18 19 1 10Z" />
+        <path fill="#10b8ac" d="M1 12L17 21V39L1 30Z" />
+        <path fill="#008d91" d="M35 12L19 21V39L35 30Z" /></svg
+      >IDEA<sup>3</sup> <small>CAD</small></strong
+    >
+    <nav>
+      <button id="drawer"><i data-lucide="archive"></i>引き出し</button
+      ><button id="key"><i data-lucide="key-round"></i>キーホルダー</button>
+    </nav>
+    <button id="help"><i data-lucide="circle-help"></i>使い方</button>
+    <button id="download"><i data-lucide="download"></i>STLを出力</button>
+  </header>
+  <main>
+    <aside>
+      <div id="works">
+        <h2><b>1</b>木工作品を選ぶ</h2>
+        <div id="gallery"></div>
+        <button id="read">
+          <i data-lucide="folder-open"></i>設計JSONを読み込む
+        </button>
+        <input hidden type="file" id="file" accept=".json" />
+        <p>木工製作ナビ＋の保存データに対応</p>
+      </div>
+      <div id="lesson" hidden>
+        <h2><b>1</b>はじめてのCAD</h2>
+        <h3>キーホルダーを作ろう</h3>
+        <ol>
+          <li>
+            大きさを決めよう
+            <p>
+              幅を60から70に変えて、形がどう変わるか見てみよう。単位はミリメートルだよ。
+            </p>
+          </li>
+          <li>
+            リングの穴を作ろう
+            <p>
+              穴の直径をリングに合わせよう。穴の外側には3 mmのふちが残るよ。
+            </p>
+          </li>
+          <li>
+            形を選ぼう
+            <p>星を選んで、横から見てみよう。星が0.8 mm飛び出すよ。</p>
+          </li>
+          <li>
+            STLを出力しよう
+            <p>保存したファイルをスライサーで開いて印刷の準備をしよう。</p>
+          </li>
+        </ol>
+      </div>
+    </aside>
+    <section>
+      <div id="stage"></div>
+      <div class="tools">
+        <nav id="views">
+          <button class="active">立体</button><button>正面</button
+          ><button>真上</button>
+        </nav>
+        <button id="home" title="視点を戻す">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+      </div>
+      <div id="zoom">
+        <button id="plus" title="拡大">＋</button
+        ><button id="minus" title="縮小">−</button>
+      </div>
+      <div id="bottom">
+        <div id="pull">
+          <span>収納</span
+          ><input aria-label="引き出す量" type="range" value="48" /><span
+            >引き出す</span
+          >
+        </div>
+        <p>ドラッグで回転　・　スクロールで拡大縮小</p>
+      </div>
+    </section>
+    <aside id="edit">
+      <div id="location">
+        <h2><b>2</b>入れる場所</h2>
+        <select id="room" aria-label="入れる場所"></select>
+        <p id="space"></p>
+      </div>
+      <h2><b id="step">3</b>サイズを決める <small>mm</small></h2>
+      <div id="fields"></div>
+      <div id="status" role="status"></div>
+      <h3 id="styleLabel">前面のデザイン</h3>
+      <nav id="styles"></nav>
+      <h3>プレビューの色</h3>
+      <div id="colors"></div>
+      <form>
+        <h3><i data-lucide="terminal"></i>ことばで変更</h3>
+        <div>
+          <input
+            id="command"
+            aria-label="ことばで変更"
+            placeholder="例：幅を180にして"
+          /><button aria-label="変更"><i data-lucide="arrow-right"></i></button>
+        </div>
+        <p id="msg" role="status"></p>
+      </form>
+    </aside>
+  </main>
+  <dialog>
+    <h2>IDEA³ CAD の使い方</h2>
+    <p>
+      ①
+      木工作品を選ぶか、木工製作ナビ＋の設計JSONを読み込みます。板の寸法・位置・取り外しを反映します。加工穴や置いた小物は省略します。
+    </p>
+    <p>
+      ② 入れる場所を選び、スライダーを動かして確認します。最大ボタンは左右に各1
+      mm、奥に2 mm、上に2
+      mmのすき間を残します。上が開いた場所は作品の高さが目安です。
+    </p>
+    <p>
+      ③
+      「幅180」「高さを80に」「最大幅」「壁の厚み3」「仕切り」「指かけ」「星」「穴径5」などの決まった指示を使えます。数字の単位はmmです。
+    </p>
+    <p>
+      ④
+      STLには作った部品だけが入ります。色は付きません。実物の内寸とプリンタの造形範囲を確認し、スライサーでmmとして開いてください。
+    </p>
+    <p>
+      作品A〜Jの設計定義は
+      <a href="https://github.com/playa2021git/mokko-navi-plus"
+        >木工製作ナビ＋</a
+      >
+      © 2026 Masaya Kondo を改変して使用（<a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        >CC BY 4.0</a
+      >）。
+    </p>
+    <button onclick="this.closest('dialog').close()">閉じる</button>
+  </dialog>
+  <script src="cad.js"></script>
+</html>
