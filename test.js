@@ -57,3 +57,43 @@ for (const [w, d, h, t] of [
   [65, 25, 3, 5],
 ])
   check(solid({ w, d, h, t, style: 2, key: true }), [w, d, h + 0.8]);
+
+import Module from "manifold-3d";
+import { calculate, unpack } from "./boolean.js";
+const lib = await Module();
+lib.setup();
+const M = lib.Manifold;
+const outer = { kind: "box", x: 0, y: 0, z: 0, w: 180, d: 120, h: 85 };
+const hole = { ...outer, w: 174, d: 114, z: 3, hole: true };
+const children = [outer, hole];
+const drawer = calculate(M, children);
+const group = { ...drawer.bounds, children, original: drawer.bounds };
+assert.ok(Math.abs(drawer.volume - (180 * 120 * 85 - 174 * 114 * 82)) < 0.0001);
+check([...drawer.positions], [180, 120, 85]);
+const bigger = { ...group, w: 270, x: 10 };
+assert.equal(unpack(bigger)[1].w, 261);
+assert.equal(unpack(bigger)[0].x, 10);
+check([...calculate(M, unpack(bigger)).positions], [270, 120, 85]);
+const notch = {
+  kind: "cross",
+  w: 36,
+  d: 15,
+  h: 36,
+  x: 0,
+  y: -60,
+  z: 67,
+  hole: true,
+};
+const carved = calculate(M, [group, notch]);
+assert(carved.volume < drawer.volume);
+check([...carved.positions], [180, 120, 85]);
+const ring = calculate(M, [
+  outer,
+  { ...hole, kind: "tube", z: 0, w: 16, d: 16 },
+]);
+check([...ring.positions], [180, 120, 85]);
+const joined = calculate(M, [group, { ...outer, w: 4, h: 70 }]);
+assert(joined.volume > drawer.volume);
+check([...joined.positions], [180, 120, 85]);
+assert.throws(() => calculate(M, [outer, { ...outer, hole: true }]));
+assert.throws(() => calculate(M, [hole]));

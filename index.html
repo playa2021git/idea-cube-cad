@@ -15,7 +15,8 @@
       >IDEA<sup>3</sup> <small>CAD</small></strong
     >
     <nav>
-      <button id="drawer"><i data-lucide="archive"></i>引き出し</button
+      <button id="desk">自由に作る</button
+      ><button id="drawer"><i data-lucide="archive"></i>A〜Jで試す</button
       ><button id="key"><i data-lucide="key-round"></i>キーホルダー</button>
     </nav>
     <button id="help"><i data-lucide="circle-help"></i>使い方</button>
@@ -23,6 +24,36 @@
   </header>
   <main>
     <aside>
+      <div id="palette">
+        <h2><b>1</b>立体を置く</h2>
+        <div id="shapes">
+          <button id="box">
+            <svg viewBox="0 0 72 64">
+              <path fill="#63dfcf" d="M4 16 42 4 68 17 30 30Z" />
+              <path fill="#10ada1" d="M4 16 30 30V60L4 46Z" />
+              <path fill="#087f7a" d="M30 30 68 17V47L30 60Z" /></svg
+            >直方体
+          </button>
+          <button id="tube">
+            <svg viewBox="0 0 72 64">
+              <path fill="#4383d7" d="M11 15V49a25 11 0 0 0 50 0V15Z" />
+              <ellipse cx="36" cy="15" rx="25" ry="11" fill="#90c5ff" /></svg
+            >円柱
+          </button>
+          <button id="cross">
+            <svg viewBox="0 0 72 64">
+              <path fill="#e78840" d="M12 19 41 6A18 22 0 0 1 60 46L30 59Z" />
+              <ellipse cx="22" cy="39" rx="17" ry="21" fill="#ffc379" /></svg
+            >横向き円柱
+          </button>
+        </div>
+        <h3>作業台の立体</h3>
+        <div id="objects"></div>
+        <nav>
+          <button id="undo">↶ 戻す</button><button id="redo">↷ やり直す</button>
+        </nav>
+        <p>立体をドラッグして移動。空いているところをドラッグして回転。</p>
+      </div>
       <div id="works">
         <h2><b>1</b>木工作品を選ぶ</h2>
         <div id="gallery"></div>
@@ -61,6 +92,7 @@
     </aside>
     <section>
       <div id="stage"></div>
+      <div id="empty">立体を選んで、作業台に置こう</div>
       <div class="tools">
         <nav id="views">
           <button class="active">立体</button><button>正面</button
@@ -90,13 +122,54 @@
         <select id="room" aria-label="入れる場所"></select>
         <p id="space"></p>
       </div>
-      <h2><b id="step">3</b>サイズを決める <small>mm</small></h2>
-      <div id="fields"></div>
-      <div id="status" role="status"></div>
-      <h3 id="styleLabel">前面のデザイン</h3>
-      <nav id="styles"></nav>
-      <h3>プレビューの色</h3>
-      <div id="colors"></div>
+      <div id="inspector">
+        <h2><b>2</b>立体を編集 <small>mm</small></h2>
+        <fieldset id="props">
+          <nav>
+            <button id="keep">立体</button><button id="hole">穴</button>
+          </nav>
+          <h3>大きさ</h3>
+          <div id="dims"></div>
+          <h3>位置</h3>
+          <div id="coords"></div>
+          <p>左右・前後は中心、上げる量は底面の位置です。</p>
+          <nav>
+            <button id="duplicate">複製</button><button id="split">分解</button
+            ><button id="remove">削除</button>
+          </nav>
+        </fieldset>
+        <h2><b>3</b>重ねて形を作る</h2>
+        <button id="join">すべて合体</button>
+        <p id="hint" role="status">穴にした部分が立体から削られます。</p>
+        <button id="try">木工作品で試す →</button>
+      </div>
+      <div id="fitPanel">
+        <h3>自分の作品の外寸</h3>
+        <p id="measure"></p>
+        <label
+          >左右に移動<input
+            id="offset"
+            type="number"
+            value="0"
+            step="0.1"
+            min="-800"
+            max="800"
+          />mm</label
+        >
+        <label><input type="checkbox" id="see" />木の板を透かして見る</label
+        ><button id="testFit">入れて確かめる</button>
+        <p id="report" role="status"></p>
+        <button id="back">← 作業台で直す</button>
+      </div>
+      <div id="keyTools">
+        <h2><b id="step">3</b>サイズを決める <small>mm</small></h2>
+        <div id="fields"></div>
+        <div id="status" role="status"></div>
+        <h3 id="styleLabel">前面のデザイン</h3>
+        <nav id="styles"></nav>
+        <h3>プレビューの色</h3>
+        <div id="colors"></div>
+      </div>
       <form>
         <h3><i data-lucide="terminal"></i>ことばで変更</h3>
         <div>
@@ -114,16 +187,18 @@
     <h2>IDEA³ CAD の使い方</h2>
     <p>
       ①
-      木工作品を選ぶか、木工製作ナビ＋の設計JSONを読み込みます。板の寸法・位置・取り外しを反映します。加工穴や置いた小物は省略します。
+      作業台に立体を置きます。大きさと位置を決め、重ねた立体の片方を「穴」にすると、合体したときに重なった部分を削れます。底を残すには、どこまで穴を上げればいいでしょう？
     </p>
     <p>
-      ② 入れる場所を選び、スライダーを動かして確認します。最大ボタンは左右に各1
-      mm、奥に2 mm、上に2
-      mmのすき間を残します。上が開いた場所は作品の高さが目安です。
+      ②
+      「すべて合体」は作業台の立体を全部まとめます。「分解」で材料に戻せます。穴を使わず重ねると、取っ手や仕切りも付けられます。
     </p>
     <p>
       ③
-      「幅180」「高さを80に」「最大幅」「壁の厚み3」「仕切り」「指かけ」「星」「穴径5」などの決まった指示を使えます。数字の単位はmmです。
+      A〜Jか木工製作ナビ＋のJSONを選び、入れる場所と左右の位置を決めて試します。判定は外寸の目安です。作業台に戻って直してみましょう。
+    </p>
+    <p>
+      「幅を100に」「高さ40」「上げる3」「穴」などの定型指示が使えます。単位はmmです。
     </p>
     <p>
       ④

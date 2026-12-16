@@ -424,3 +424,133 @@ li {
     overflow: visible;
   }
 }
+#empty {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+  color: #155e62;
+  background: #ffffffed;
+  border: 1px solid #b0dbdc;
+  padding: 15px 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 25px #25416412;
+  pointer-events: none;
+  font-weight: bold;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 20px;
+  min-width: 0;
+}
+#shapes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#shapes button {
+  flex-direction: column;
+  font-size: 13px;
+  padding: 9px 2px;
+  background: #f6fafc;
+}
+#shapes svg {
+  width: 64px;
+  height: 58px;
+}
+#objects button,
+#join,
+#try,
+#back,
+#testFit {
+  width: 100%;
+  margin-bottom: 8px;
+}
+#objects button {
+  justify-content: flex-start;
+}
+#palette nav button,
+#props button {
+  flex: 1;
+  padding: 9px 3px;
+  font-size: 13px;
+}
+#palette nav {
+  margin-top: 14px;
+}
+#objects .active,
+#props .active,
+#try,
+#back {
+  background: #def7f3;
+  border-color: #16aa9e;
+  color: #006961;
+}
+#props #hole.active {
+  background: repeating-linear-gradient(
+    45deg,
+    #edf1f6,
+    #edf1f6 5px,
+    #dde5ee 5px,
+    #dde5ee 10px
+  );
+  color: #284269;
+  border-color: #536686;
+}
+#join,
+#testFit {
+  background: var(--teal);
+  color: white;
+}
+button:disabled,
+fieldset:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#inspector h3 {
+  margin: 12px 0 8px;
+}
+#inspector label {
+  margin: 5px 0;
+}
+#inspector label input {
+  padding: 6px;
+}
+#report,
+#measure {
+  font-size: 14px;
+}
+#report {
+  padding: 12px;
+  background: #eaf5fb;
+  border-radius: 10px;
+}
+@media (max-width: 1100px) {
+  header nav button {
+    padding: 9px 7px;
+  }
+  strong {
+    margin: 0;
+  }
+}
+@media (max-width: 810px) {
+  #shapes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  header nav button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  #palette {
+    padding-bottom: 0;
+  }
+}
+#fitPanel input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+}
