@@ -1,0 +1,426 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px Arial,
+    "Noto Sans JP",
+    sans-serif;
+  color: #1b3047;
+  --teal: #007e78;
+  --line: #dce3ea;
+}
+body {
+  margin: 0;
+}
+header,
+nav,
+button,
+h2,
+h3,
+strong,
+.tools,
+#pull,
+label,
+form div,
+#colors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  height: 74px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin-right: 4vw;
+}
+sup {
+  font-size: 16px;
+  margin: -15px 0 0 -7px;
+  color: var(--teal);
+}
+strong small {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 0;
+}
+button {
+  font-weight: bold;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover,
+select:hover {
+  border-color: #1dbbad;
+  color: var(--teal);
+}
+.lucide {
+  width: 18px;
+  height: 18px;
+}
+header nav {
+  background: #f0f4f7;
+  border-radius: 12px;
+  padding: 4px;
+}
+header nav button,
+#help {
+  background: none;
+  border: 0;
+  padding: 10px 17px;
+  color: #516377;
+}
+header nav .active {
+  background: white;
+  color: var(--teal);
+  box-shadow: 0 1px 5px #10294222;
+}
+#help {
+  margin-left: auto;
+}
+#download,
+form button {
+  background: var(--teal);
+  color: white;
+  border: 0;
+}
+#download {
+  padding: 13px 21px;
+}
+#download:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+main {
+  display: grid;
+  grid-template-columns: 248px 1fr 320px;
+  height: calc(100dvh - 74px);
+}
+aside {
+  padding: 22px 18px;
+  overflow: auto;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+h2 small {
+  margin-left: auto;
+  font-size: 12px;
+  color: #697b8b;
+}
+b {
+  background: #d8f6f1;
+  color: var(--teal);
+  border-radius: 50%;
+  width: 24px;
+  text-align: center;
+  line-height: 24px;
+  font-size: 14px;
+}
+h3 {
+  font-size: 14px;
+  margin: 21px 0 10px;
+}
+#gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+#gallery button {
+  height: clamp(76px, 12vh, 116px);
+  position: relative;
+  padding: 4px;
+  background: #f8fafc;
+}
+#gallery span {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 13px;
+}
+#gallery img {
+  height: 92%;
+  max-width: 95%;
+  object-fit: contain;
+  margin: 5px 0 0 6px;
+}
+#gallery .active,
+#styles .active,
+#views .active {
+  background: #e3f9f5;
+  color: var(--teal);
+  border-color: #08a99a;
+  box-shadow: inset 0 0 0 1px #08a99a;
+}
+#read {
+  width: 100%;
+  margin-top: 14px;
+  font-size: 13px;
+}
+p {
+  font-size: 12px;
+  color: #5e7084;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+#works p,
+#bottom p {
+  text-align: center;
+}
+section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(#cdd9e4 0.85px, transparent 1px) 0 0/18px 18px,
+    #f3f7fb;
+  border-inline: 1px solid var(--line);
+}
+#stage {
+  position: absolute;
+  inset: 0;
+}
+.tools,
+#zoom,
+#bottom {
+  position: absolute;
+}
+.tools {
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  justify-content: space-between;
+}
+#views,
+#zoom,
+#pull,
+#home {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 9px #1834520c;
+  border-radius: 12px;
+}
+#views {
+  padding: 4px;
+  gap: 3px;
+}
+#views button,
+#zoom button {
+  border-color: transparent;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+#zoom {
+  right: 20px;
+  bottom: 132px;
+}
+#zoom button {
+  font-size: 20px;
+  padding: 9px;
+}
+#bottom {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86%, 350px);
+}
+#pull {
+  padding: 10px 16px;
+  font-weight: bold;
+  font-size: 13px;
+}
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--teal);
+  padding: 0;
+}
+select {
+  width: 100%;
+  font-weight: bold;
+}
+#location,
+form {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+label {
+  margin: 9px 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+label span {
+  width: 74px;
+}
+label input {
+  flex: 1;
+  width: 80px;
+  font-size: 16px;
+  padding: 8px;
+  text-align: center;
+}
+label button,
+label em {
+  width: 76px;
+  font-size: 12px;
+  padding: 9px 2px;
+}
+label button {
+  background: #edfaf9;
+  color: var(--teal);
+  border-color: #c2e9e4;
+}
+#status {
+  background: #e7f8f1;
+  color: #087857;
+  border-radius: 9px;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+#status.bad {
+  background: #fff0eb;
+  color: #b03c16;
+}
+#styles button {
+  flex: 1;
+  font-size: 13px;
+  padding: 10px 0;
+}
+#colors {
+  gap: 13px;
+  padding: 4px;
+}
+#colors button {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid #0001;
+}
+#colors .active {
+  outline: 2px solid #324663;
+  outline-offset: 3px;
+}
+form {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+form input {
+  flex: 1;
+}
+dialog {
+  border: 0;
+  border-radius: 16px;
+  width: min(90%, 460px);
+  padding: 26px;
+}
+dialog p,
+li p {
+  font-size: 14px;
+}
+dialog::backdrop {
+  background: #1236;
+}
+ol {
+  padding-left: 20px;
+}
+li {
+  margin: 22px 0;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1050px) {
+  main {
+    grid-template-columns: 190px 1fr 278px;
+  }
+  aside {
+    padding: 16px 10px;
+  }
+  header {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  strong {
+    margin: 0;
+  }
+  header nav button,
+  #help {
+    padding: 9px;
+  }
+}
+@media (max-width: 810px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 9px;
+  }
+  header nav {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  section {
+    order: -1;
+    height: 46vh;
+    min-height: 340px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  #gallery {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #gallery button {
+    height: 65px;
+  }
+  #gallery span {
+    font-size: 10px;
+    left: 2px;
+    top: 2px;
+  }
+  #download,
+  #help {
+    padding: 9px;
+    font-size: 12px;
+  }
+  strong {
+    font-size: 20px;
+  }
+  strong small {
+    display: none;
+  }
+  #bottom p {
+    display: none;
+  }
+  #zoom {
+    bottom: 70px;
+  }
+  .tools {
+    top: 8px;
+  }
+  aside {
+    overflow: visible;
+  }
+}
